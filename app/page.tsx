@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/sections/section-heading";
 import { ServiceCard } from "@/components/sections/service-card";
 import { services } from "@/content/services";
 import { siteConfig } from "@/lib/site";
+import { FeaturedWork } from "@/components/sections/featured-work";
 
 export const metadata: Metadata = {
   description:
@@ -86,6 +87,8 @@ export default function Home() {
         />
         <PrinciplesGrid />
       </Section>
+
+      <FeaturedWork />
 
       <Section tone="cloud" aria-labelledby="industries-heading">
         <SectionHeading
