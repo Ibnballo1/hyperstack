@@ -90,7 +90,7 @@ export default async function ServicePage(props: {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/request-a-quote"
+              href={`/request-a-quote?service=${slug}`}
               className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
             >
               Request a Quote
