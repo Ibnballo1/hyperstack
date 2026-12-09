@@ -48,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${manrope.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col">
