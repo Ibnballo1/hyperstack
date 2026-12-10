@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { Section } from "@/components/sections/section";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/posts";
 import { siteConfig } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -30,6 +31,7 @@ export async function generateMetadata(props: {
       title: post.title,
       description: post.description,
       publishedTime: post.date,
+      images: [ogImage],
     },
   };
 }

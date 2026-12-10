@@ -13,6 +13,7 @@ import { serviceDetails } from "@/content/service-details";
 import { services } from "@/content/services";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { ogImage } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -31,6 +32,7 @@ export async function generateMetadata(props: {
     openGraph: {
       title: detail.metaTitle,
       description: detail.metaDescription,
+      images: [ogImage],
     },
   };
 }

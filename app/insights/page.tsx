@@ -35,7 +35,7 @@ export default async function InsightsPage() {
         </h2>
         {posts.length > 0 ? (
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map(({ Content: _content, ...post }) => (
+            {posts.map((post) => (
               <li key={post.slug}>
                 <PostCard post={post} />
               </li>

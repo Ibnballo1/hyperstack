@@ -9,6 +9,7 @@ import { Section } from "@/components/sections/section";
 import { buttonVariants } from "@/components/ui/button";
 import { getProject, kindNotes, projects } from "@/content/projects";
 import { cn } from "@/lib/utils";
+import { ogImage } from "@/lib/seo";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -24,7 +25,11 @@ export async function generateMetadata(props: {
     title: project.title,
     description: project.summary,
     alternates: { canonical: `/our-work/${project.slug}` },
-    openGraph: { title: project.title, description: project.summary },
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      images: [ogImage],
+    },
   };
 }
 

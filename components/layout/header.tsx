@@ -16,6 +16,8 @@ export function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
 
   const closeAll = () => {
     setServicesOpen(false);
@@ -31,7 +33,10 @@ export function Header() {
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setServicesOpen(false);
+      if (e.key === "Escape") {
+        setServicesOpen(false);
+        servicesButtonRef.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -47,7 +52,10 @@ export function Header() {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -74,6 +82,7 @@ export function Header() {
                     type="button"
                     aria-expanded={servicesOpen}
                     aria-controls="services-menu"
+                    ref={servicesButtonRef}
                     onClick={() => setServicesOpen((o) => !o)}
                     className={cn(
                       "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-navy transition-colors hover:text-electric",
@@ -157,6 +166,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            ref={menuButtonRef}
             onClick={() => setMobileOpen((o) => !o)}
             className="inline-flex size-11 items-center justify-center rounded-md text-navy hover:bg-cloud lg:hidden"
           >
